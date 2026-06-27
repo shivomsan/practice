@@ -1,0 +1,22 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+ar = np.linspace(3*-np.pi, 3*np.pi, 50)
+ar1 = np.sin(ar)
+ar2 = np.cos(ar)
+ar3= np.log(ar)
+ar4=np.exp(ar)
+plt.figure(figsize=(10,4),dpi = 100)
+plt.plot(ar,ar1,color = "red", linewidth = "4", linestyle = "-", alpha = 0.5)
+plt.plot(ar,ar2,color = "green", linewidth = "4", linestyle = "dotted", alpha = 0.5)
+plt.plot(ar,ar3,color = "blue", linewidth = "4", linestyle = "--" ,alpha = 0.5)
+plt.plot(ar,ar4,color = "cyan", linewidth = "4", linestyle = ":", alpha = 0.5)
+plt.xlim(-1,1)
+plt.xticks(np.linspace(-1,1,20))
+plt.ylim(0,1)
+plt.yticks(np.linspace(0,1,20))
+plt.xlabel("x-axis")
+plt.ylabel("y-axis")
+plt.legend(["sin plot", "cos plot","log","exponent"], loc = "upper left", title = "index")
+plt.savefig("first figure")
+plt.show()
