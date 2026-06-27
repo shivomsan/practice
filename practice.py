@@ -120,12 +120,47 @@
 # print(productExceptSelf(nums))
 
 
-from functools import lru_cache
+# from functools import lru_cache
 
-@lru_cache()
-def fib(n):
-    if n < 2:
-        return n
-    return fib(n - 1) + fib(n - 2)
+# @lru_cache()
+# def fib(n):
+#     if n < 2:
+#         return n
+#     return fib(n - 1) + fib(n - 2)
 
-print(fib(10))
+# print(fib(10)) 
+
+arr = [1,2,3,4,5,6]
+
+left = 0
+right = len(arr)-1
+
+while left<right:
+    arr[left],arr[right]=arr[right],arr[left]
+
+    left+=1
+    right-=1
+
+print("Reverserd array is ",arr)
+
+
+
+def secondLargest(arr):
+
+    first = second = float('-inf')
+
+    for num in arr:
+
+        if num > first:
+
+            second = first
+            first = num
+
+        elif num > second and num != first:
+
+            second = num
+
+    return second
+
+print(secondLargest([12,45,7,89,56]))
+
